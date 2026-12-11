@@ -1,4 +1,6 @@
-// Single source for the phone number and the chat links built from it.
+// Single source for the public email, the phone number and the chat links.
+export const EMAIL = 'info@ktdigital.dev' // forwarded by ImprovMX
+
 const PHONE = '306947227002'
 
 export const PHONE_LABEL = '+30 694 722 7002'

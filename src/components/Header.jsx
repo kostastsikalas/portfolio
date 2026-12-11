@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLang } from '../i18n.jsx'
 import Btn from './Btn.jsx'
+import { EMAIL } from '../contactInfo.js'
 
 const NAV = [
   ['work', 'nav_work'],
@@ -94,7 +95,7 @@ export default function Header() {
           ))}
         </nav>
         <div className="menu-foot">
-          <a href="mailto:konstantinostsikalas@gmail.com" tabIndex={open ? 0 : -1}>konstantinostsikalas@gmail.com</a>
+          <a href={`mailto:${EMAIL}`} tabIndex={open ? 0 : -1}>{EMAIL}</a>
           <span className="mono">{t('hero_loc_plain')}</span>
         </div>
       </div>
