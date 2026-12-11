@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useLang } from '../i18n.jsx'
 import { Lines, R } from '../motion.jsx'
 import Btn from './Btn.jsx'
+import { PHONE_LABEL, TEL_URL } from '../contactInfo.js'
 import AnimatedBackground from './AnimatedBackground.jsx'
 
 export default function Contact() {
@@ -43,7 +44,7 @@ export default function Contact() {
             <R d={0.08} className="contact-reply"><i className="live-dot" />{t('contact_reply')}</R>
             <R d={0.14} className="contact-links">
               <a className="big-link" href="mailto:konstantinostsikalas@gmail.com">konstantinostsikalas@gmail.com</a>
-              <a className="big-link" href="tel:+306947227002">+30 694 722 7002</a>
+              <a className="big-link" href={TEL_URL}>{PHONE_LABEL}</a>
             </R>
             <R d={0.2}>
               <div className="social-row">
