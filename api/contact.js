@@ -25,13 +25,18 @@ export default async function handler(req, res) {
   }
 
   try {
-    await resend.emails.send({
+    // Το Resend SDK επιστρέφει τα σφάλματα στο { error } — δεν κάνει throw.
+    const { error } = await resend.emails.send({
       from: FROM,
       to: TO,
       replyTo: email,
       subject: `Νέο μήνυμα από το portfolio — ${name}`,
       text: `Όνομα: ${name}\nEmail: ${email}\n\n${message}`
     })
+    if (error) {
+      console.error('Resend error:', error)
+      return res.status(502).json({ error: 'Failed to send' })
+    }
     return res.status(200).json({ ok: true })
   } catch (err) {
     console.error('Resend error:', err)

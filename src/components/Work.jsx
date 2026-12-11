@@ -74,7 +74,6 @@ export default function Work() {
 
       <R className="work-more">
         <span className="mono">{t('work_more')}</span>
-        <a href="https://www.cretanescapes.com/" target="_blank" rel="noopener noreferrer">Cretan Escapes ↗</a>
         <a href="https://www.ionos.com.gr/" target="_blank" rel="noopener noreferrer">IONOS ↗</a>
       </R>
     </section>

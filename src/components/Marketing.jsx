@@ -6,7 +6,7 @@ import Btn from './Btn.jsx'
 function SearchMock() {
   const { t } = useLang()
   return (
-    <svg className="mkt-svg" viewBox="0 0 520 380" role="img" aria-label="Google search result">
+    <svg className="mkt-svg" viewBox="0 0 520 380" role="img" aria-label={t('mkt_mock_alt')}>
       <rect x="0" y="0" width="520" height="380" rx="18" fill="var(--bg-elevated)" stroke="var(--border)" />
 
       <rect x="28" y="28" width="464" height="46" rx="23" fill="var(--surface)" stroke="var(--border)" />
@@ -20,10 +20,9 @@ function SearchMock() {
       <rect x="20" y="98" width="4" height="104" rx="2" fill="var(--accent)" />
       <rect x="330" y="110" width="162" height="26" rx="13" fill="var(--accent)" />
       <text x="411" y="127" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="600" fontSize="12" fill="#fff">{t('mkt_result_tag')}</text>
-      <text x="44" y="132" fontFamily="Inter, sans-serif" fontSize="12" fill="var(--text-muted)">ktdigital.dev</text>
-      <text x="44" y="160" fontFamily="'Space Grotesk', sans-serif" fontWeight="700" fontSize="19" fill="var(--accent)">Konstantinos Tsikalas — Web &amp; Marketing</text>
-      <text x="44" y="184" fontFamily="Arial, sans-serif" fontSize="16" fill="#f5a623">★★★★★</text>
-      <text x="150" y="184" fontFamily="Inter, sans-serif" fontSize="13" fill="var(--text-muted)">5,0 · 38 κριτικές</text>
+      <text x="44" y="132" fontFamily="Inter, sans-serif" fontSize="12" fill="var(--text-muted)">{t('mkt_result_host')}</text>
+      <text x="44" y="160" fontFamily="'Space Grotesk', sans-serif" fontWeight="700" fontSize="19" fill="var(--accent)">{t('mkt_result_name')}</text>
+      <text x="44" y="184" fontFamily="Inter, sans-serif" fontSize="13" fill="var(--text-muted)">{t('mkt_result_desc')}</text>
 
       <g fill="var(--surface-2)">
         <rect x="24" y="226" width="150" height="11" rx="5" />
@@ -40,7 +39,6 @@ function SearchMock() {
         <rect x="0" y="0" width="104" height="118" rx="12" fill="var(--bg-elevated)" stroke="var(--border)" />
         <polyline points="16,92 40,70 62,80 88,34" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         <circle cx="88" cy="34" r="4.5" fill="var(--accent)" />
-        <text x="16" y="30" fontFamily="'Space Grotesk', sans-serif" fontWeight="700" fontSize="15" fill="var(--text)">#1</text>
       </g>
     </svg>
   )
