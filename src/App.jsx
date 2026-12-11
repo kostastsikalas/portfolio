@@ -14,6 +14,7 @@ import Process from './components/Process.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import BackToTop from './components/BackToTop.jsx'
+import ContactBar from './components/ContactBar.jsx'
 
 function shouldPlayIntro() {
   if (prefersReduced()) return false
@@ -83,6 +84,7 @@ export default function App() {
           <Contact />
         </main>
         <Footer />
+        <ContactBar />
         <BackToTop />
       </ReadyContext.Provider>
     </LangProvider>

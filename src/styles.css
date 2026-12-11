@@ -420,6 +420,30 @@ section { position: relative; padding: var(--sec) var(--g); }
 }
 .is-open ~ .to-top-btn { opacity: 0; pointer-events: none; }
 
+/* ---------------- mobile contact bar ---------------- */
+.cbar { display: none; }
+@media (max-width: 900px) {
+  .to-top-btn, .cbar { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .cbar {
+    position: fixed; left: 16px; z-index: 60; height: 56px; padding: 5px; border-radius: 999px;
+    display: flex; align-items: center; gap: 4px; background: var(--fg); color: var(--bg);
+    box-shadow: 0 10px 30px -10px rgba(40, 25, 10, .45);
+    opacity: 0; visibility: hidden; transform: translateY(24px);
+    transition: opacity .5s var(--ease), transform .6s var(--ease), visibility .5s;
+  }
+  /* the delay keeps the bar from popping up under a tap that also blurs a field */
+  .cbar.show { opacity: 1; visibility: visible; transform: none; transition-delay: .25s; }
+  .is-open ~ .cbar { opacity: 0; visibility: hidden; }
+  .cbar svg { width: 20px; height: 20px; flex: none; }
+  .cbar-call { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; }
+  .cbar-chat { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; }
+  .cbar-chat:active { background: rgba(255, 255, 255, .14); }
+}
+@media (max-width: 360px) {
+  .cbar-call { padding: 0 14px 0 12px; gap: 8px; font-size: 15px; }
+  .cbar-chat { width: 40px; }
+}
+
 /* ---------------- reduced motion ---------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
